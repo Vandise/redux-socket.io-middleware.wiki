@@ -1,1 +1,2 @@
-Documentation Here.
+# Introduction
+Server events are messages being sent from the server to the client (web browser). This excludes events such as `connect`, `disconnect`, `reconnect`, etc. These are native socket.io events and are treated as "state" events by the middleware and must be handled differently.
