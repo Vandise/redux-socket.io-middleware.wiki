@@ -27,3 +27,41 @@ const COUNTER_CHECK_CLIENT_VERSION_EVENT = {
 
 socketMiddleware.socketio( null, [ COUNTER_CHECK_CLIENT_VERSION_EVENT ], [], [], "COUNTER_MIDDLEWARE_CONNECT" );
 ```
+
+## Example
+To emit an event to the server, you first need to set up a Redux action that will be handled by the middleware:
+
+```js
+import { createAction } from 'redux-actions';
+
+export const actions = {
+  COUNTER_CHECK_CLIENT_VERSION_EVENT: createAction('COUNTER_CHECK_CLIENT_VERSION_EVENT', (version) => {
+    return {
+      version,
+    };
+  }),
+};
+```
+This action, needs a corresponding "client" event within the middleware:
+
+```js
+const dispatch = (socket, store, action) => {
+  socket.emit(action.type, action.payload);
+};
+
+export default {
+  action: 'COUNTER_CHECK_CLIENT_VERSION_EVENT',
+  dispatch,
+};
+```
+
+Within your application, you can then call
+
+```js
+import { actions } from './actions';
+
+// store is the redux store instance
+store.dispatch(actions.COUNTER_CHECK_CLIENT_VERSION_EVENT('my-client-version'));
+```
+
+and the server will receive an `COUNTER_CHECK_CLIENT_VERSION_EVENT` with an object containing a `version` property.
