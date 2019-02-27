@@ -13,6 +13,8 @@ The dispatch function accepts three parameters in the following order:
 - The action sent from redux
 
 ```js
+import * as socketMiddleware from 'socket.io-middleware';
+
 const dispatch = (socket, store, action) => {
   // dispatch an action with the store to the server
   socket.emit(action.type, action.payload);
