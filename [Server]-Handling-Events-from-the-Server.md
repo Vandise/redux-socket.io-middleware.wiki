@@ -14,3 +14,20 @@ The dispatch function accepts three parameters in the following order:
 - The data sent from the server
 - A reference to the stores "dispatch" function
 
+```js
+import * as socketMiddleware from 'socket.io-middleware';
+
+const dispatch = (action, data, dispatch) => {
+  dispatch({
+    type: 'COUNTER_SET_VALUE_EVENT',
+    payload: data,
+  });
+};
+
+const COUNTER_SET_VALUE_EVENT = {
+  action: 'COUNTER_SET_VALUE_EVENT',
+  dispatch,
+};
+
+socketMiddleware.socketio( null, [], [ COUNTER_SET_VALUE_EVENT ], [], "COUNTER_MIDDLEWARE_CONNECT" );
+```
