@@ -18,8 +18,10 @@ const dispatch = (socket, store, action) => {
   socket.emit(action.type, action.payload);
 };
 
-export default {
+const COUNTER_CHECK_CLIENT_VERSION_EVENT = {
   action: "COUNTER_CHECK_CLIENT_VERSION",
   dispatch,
 };
+
+socketMiddleware.socketio( null, [ COUNTER_CHECK_CLIENT_VERSION_EVENT ], [], [], "COUNTER_MIDDLEWARE_CONNECT" );
 ```
