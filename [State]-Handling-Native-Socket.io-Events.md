@@ -31,7 +31,7 @@ const COUNTER_RECONNECTING_EVENT = {
   dispatch,
 };
 
-socketMiddleware.socketio( null, [], [], [ COUNTER_RECONNECTING_EVENT ], "COUNTER_MIDDLEWARE_CONNECT" );
+socketMiddleware.socketio( null, [], [], [ COUNTER_RECONNECTING_EVENT ], "COUNTER_MIDDLEWARE" );
 
 ```
 
@@ -44,22 +44,8 @@ We create a redux action to emit the disconnect event
 import { createAction } from 'redux-actions';
 
 export const actions = {
-  INCREMENT_DISCONNECT: createAction('COUNTER_DISCONNECT'),
+  COUNTER_MIDDLEWARE_DISCONNECT: createAction('COUNTER_MIDDLEWARE_DISCONNECT'),
 };
 ```
 
-Add a corresponding client event handler to run `disconnect` on the appropriate socket instance
-
-```js
-const dispatch = (socket, store, action) => {
-  socket.disconnect();
-  // or socket.emit an event to the server and call disconnect there
-};
-
-export default {
-  action: 'COUNTER_DISCONNECT',
-  dispatch,
-};
-```
-
-this will disconnect the socket from the server.
+And the middleware will disconnect the socket. A `disconnect` state event can also be added to capture when the socket is disconnected.
