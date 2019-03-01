@@ -29,5 +29,5 @@ const COUNTER_SET_VALUE_EVENT = {
   dispatch,
 };
 
-socketMiddleware.socketio( null, [], [ COUNTER_SET_VALUE_EVENT ], [], "COUNTER_MIDDLEWARE_CONNECT" );
+socketMiddleware.socketio( null, [], [ COUNTER_SET_VALUE_EVENT ], [], "COUNTER_MIDDLEWARE" );
 ```
