@@ -25,7 +25,7 @@ const COUNTER_CHECK_CLIENT_VERSION_EVENT = {
   dispatch,
 };
 
-socketMiddleware.socketio( null, [ COUNTER_CHECK_CLIENT_VERSION_EVENT ], [], [], "COUNTER_MIDDLEWARE_CONNECT" );
+socketMiddleware.socketio( null, [ COUNTER_CHECK_CLIENT_VERSION_EVENT ], [], [], "COUNTER_MIDDLEWARE" );
 ```
 
 ## Example
