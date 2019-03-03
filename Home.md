@@ -115,4 +115,15 @@ export default socketMiddleware.socketio(
   ID,
   socketMiddleware.DEFAULT_SOCKETIO_OPTIONS
 );
+
+Then dispatch the event to the server
+
+```js
+store.dispatch({ type: 'INCREMENT' });
+```
+
+and the server output should be something like:
+
+```
+increment 0 null
 ```
