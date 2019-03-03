@@ -59,6 +59,7 @@ export default socketMiddleware.socketio(
   initialSocket,
   clientActions,
   serverActions,
+  stateActions,
   ID,
   socketMiddleware.DEFAULT_SOCKETIO_OPTIONS
 );
@@ -102,7 +103,7 @@ export default [{
 and adding the event to our middleware:
 
 ```js
-//middleware/counter/index.js
+// middleware/counter/index.js
 
 import * as socketMiddleware from 'socket.io-middleware';
 import clientActions from './client';
@@ -112,6 +113,7 @@ export default socketMiddleware.socketio(
   initialSocket,
   clientActions,
   serverActions,
+  stateActions,
   ID,
   socketMiddleware.DEFAULT_SOCKETIO_OPTIONS
 );
@@ -128,5 +130,61 @@ and the server output should be something like:
 increment 0 null
 ```
 
-## Retrieving a Value from the Server
+### Retrieving a Value from the Server
 We can see, in the server, that after we increment the value, the server dispatches a **SET_VALUE_FROM_SERVER** event. 
+
+We can listen, and handle, this event by adding a **server** event handler to our middleware
+
+```js
+// middle/counter/server/index.js
+
+export const dispatch = (action, data, dispatch) => {
+  // add a reducer handler for this event
+  dispatch({
+    type: 'UPDATE_VALUE',
+    payload: data,
+  });
+};
+
+export default [{
+  action: 'SET_VALUE_FROM_SERVER',
+  dispatch,
+}];
+
+```
+
+and add it to our middleware:
+
+```js
+// middleware/counter/index.js
+
+import * as socketMiddleware from 'socket.io-middleware';
+import clientActions from './client';
+import serverActions from './server';
+
+// ... omitted
+export default socketMiddleware.socketio(
+  initialSocket,
+  clientActions,
+  serverActions,
+  stateActions,
+  ID,
+  socketMiddleware.DEFAULT_SOCKETIO_OPTIONS
+);
+```
+
+The redux state will now update with the appropriate reducer handling the **UPDATE_VALUE** action.
+
+### Disconnecting from the Server
+
+To disconnect from the server, we can use one of the default events provided by the middleware:
+
+```js
+store.dispatch({ type: 'COUNTER_DISCONNECT' });
+```
+
+and the server should output something similar to:
+
+```js
+Got disconnect!
+```
