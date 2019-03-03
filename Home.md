@@ -41,3 +41,19 @@ io.on('connection', function(socket) {
 });
 ```
 
+## Connecting to Our Server
+To connect to the server, we have to first initialize our middleware and socket. Within our application, create a directory called **middleware** and a subdirectory **counter**. Within the counter directory, create an **index.js** file.
+
+```js
+//middleware/counter/index.js
+
+import * as socketMiddleware from 'socket.io-middleware';
+
+const ID = 'COUNTER';
+const stateActions = [];
+const clientActions = [];
+const serverActions = [];
+const initialSocket = null;
+
+export default socketMiddleware.socketio( initialSocket, clientActions, serverActions, initialSocket, socketMiddleware.DEFAULT_SOCKETIO_OPTIONS );
+```
