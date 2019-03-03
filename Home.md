@@ -188,3 +188,7 @@ and the server should output something similar to:
 ```js
 Got disconnect!
 ```
+
+## What's next?
+
+Read other topics in this wiki to gain insights into more advanced features, the middleware configurations, and function parameters.
