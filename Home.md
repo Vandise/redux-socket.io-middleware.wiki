@@ -127,3 +127,6 @@ and the server output should be something like:
 ```
 increment 0 null
 ```
+
+## Retrieving a Value from the Server
+We can see, in the server, that after we increment the value, the server dispatches a **SET_VALUE_FROM_SERVER** event. 
