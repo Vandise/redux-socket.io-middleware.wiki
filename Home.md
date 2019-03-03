@@ -82,3 +82,37 @@ viewing the console output from our server, we should see something like:
 ```
 connected 0
 ```
+
+### Incrementing the Value in the Server
+
+Reflecting the technical documentation, all events emitted from the client have an *action* and *dispatch* attribute. We can emit an event to the server by creating an event **INCREMENT**
+
+```js
+// middleware/counter/client/index.js
+const dispatch = (socket, store, action) => {
+  socket.emit(action.type, action.payload);
+};
+
+export default [{
+  action: 'INCREMENT',
+  dispatch,
+}];
+```
+
+and adding the event to our middleware:
+
+```js
+//middleware/counter/index.js
+
+import * as socketMiddleware from 'socket.io-middleware';
+import clientActions from './client';
+
+// ... omitted
+export default socketMiddleware.socketio(
+  initialSocket,
+  clientActions,
+  serverActions,
+  ID,
+  socketMiddleware.DEFAULT_SOCKETIO_OPTIONS
+);
+```
