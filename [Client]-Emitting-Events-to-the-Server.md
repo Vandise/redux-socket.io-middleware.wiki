@@ -65,3 +65,21 @@ store.dispatch(actions.COUNTER_CHECK_CLIENT_VERSION_EVENT('my-client-version'));
 ```
 
 and the server will receive an `COUNTER_CHECK_CLIENT_VERSION_EVENT` with an object containing a `version` property.
+
+## Simplifying Client Events
+Most client events to be emitted to the server will follow the same structure:
+
+```js
+const dispatch = (socket, store, action) => {
+  // dispatch an action with the store to the server
+  socket.emit(action.type, action.payload);
+};
+```
+
+To avoid code duplication, the middleware provides a default function handler identical to the one above. This function will execute when the dispatch property is missing from the export:
+
+```js
+export default {
+  action: 'COUNTER_CHECK_CLIENT_VERSION_EVENT'
+};
+```
