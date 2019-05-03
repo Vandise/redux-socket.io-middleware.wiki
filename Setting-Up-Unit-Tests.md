@@ -1,7 +1,7 @@
 Unit testing the middleware requires a mock socket to be injected into the middleware and its initialized status to be toggled to true.
 
 
-## 1. Ensure your middleware is properly bundled
+## Ensure your middleware is properly bundled
 
 Your middleware export (bundle) should expose the following information at *minimum*
 
@@ -31,7 +31,7 @@ export default socketMiddleware.socketio(
 );
 ```
 
-## 2. Inject a mock socket
+## Inject a mock socket
 
 In your unit tests, you need to inject a mock socket to ensure that the proper events are emitted. You should inject a new mock socket after each test. In mocha, for example, we can do this with a global `beforeEach` handler.
 
