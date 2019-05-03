@@ -67,7 +67,11 @@ describe('Gameserver Middleware', () => {
 
     // inject the mock socket into socket.io-middleware's state
     socketMiddleware.SOCKETS[id] = mockSocket;
-    socketMiddleware.toggleInitStatus(id);
+
+    // if running only one event, you can use:
+    // socketMiddleware.toggleInitStatus(id);
+    // otherwise:
+    socketMiddleware.SOCKET_INITIALIZED[id] = true;
   };
 
   beforeEach(() => {
